@@ -54,6 +54,7 @@ export class Fx {
   constructor(scene) {
     this.scene = scene;
     this.time = 0;
+    this.oy = 0; // 스매쉬판: 발판 높이만큼 위에 그린다(대전판은 늘 0)
     // ── 알갱이 ──
     const N = (this.N = 1200),
       pg = new THREE.PlaneGeometry(1, 1),
@@ -238,7 +239,8 @@ export class Fx {
     const q = this.free.pop();
     if (!q) return;
     q.x = o.x;
-    q.y = o.y;
+    q.y = o.y + this.oy;
+    q.fl = 0.03 + this.oy;
     q.z = o.z ?? 0.3;
     q.vx = o.vx ?? 0;
     q.vy = o.vy ?? 0;
@@ -276,7 +278,7 @@ export class Fx {
     s.u.uC2.value.set(o.c2 ?? 0xffffff);
     s.u.uA.value = o.a ?? 1;
     s.u.uT.value = 0;
-    s.m.position.set(o.x, o.y, o.z ?? 0.35);
+    s.m.position.set(o.x, o.y + this.oy, o.z ?? 0.35);
     s.rz = o.rot ?? 0;
     s.m.rotation.set(o.flat ? -Math.PI / 2 : 0, 0, s.rz);
     s.m.scale.set(o.sx, o.sy ?? o.sx, 1);
@@ -290,7 +292,7 @@ export class Fx {
     b.on = true;
     b.t = 0;
     b.life = o.life ?? 0.18;
-    b.a = [x0, y0, x1, y1];
+    b.a = [x0, y0 + this.oy, x1, y1 + this.oy];
     b.w = o.w ?? 0.07;
     b.jit = o.jit ?? 0.22;
     b.z = o.z ?? 0.4;
@@ -386,8 +388,8 @@ export class Fx {
       q.x += q.vx * dt;
       q.y += q.vy * dt;
       q.z += q.vz * dt;
-      if (q.floor && q.y < 0.03) {
-        q.y = 0.03;
+      if (q.floor && q.y < q.fl) {
+        q.y = q.fl;
         q.vy *= -0.35;
         q.vx *= 0.6;
       }

@@ -5,7 +5,7 @@ import { buildGirl } from './girl.js';
 import { RIN, MAYA, ARIA, YUME, MAX, MOCHI, MAX_T, LUNA, SPECS } from './look.js';
 import { makePoser } from './anim.js';
 import { ANIMS } from './moves.js';
-import { LANGS, LANG, t, homeName, applyNames, setLang } from './i18n.js';
+import { LANGS, LANG, t, t as tr, homeName, applyNames, setLang } from './i18n.js';
 import BUSTP from './busts.json';
 import { unbake } from './bodies.js';
 import { Fx, STYLE, K, Q, C, rnd } from './fx.js';
@@ -2921,7 +2921,7 @@ function superDuo(f, o, t, ev, dt) {
       G.freeze = { t: 0, dur: 0.95, f: h, hide: o2 };
       bandU.uC.value.set(SM.c1);
       bandU.uDir.value = f.face;
-      $('cutT').textContent = t('cameo');
+      $('cutT').textContent = tr('cameo');
       $('cut').className = 'on ' + (h.face > 0 ? 'l' : 'r');
       $('cut').style.setProperty('--c', '#' + new THREE.Color(SM.c1).getHexString());
       sfx.charge();
@@ -3036,7 +3036,7 @@ function superDuo(f, o, t, ev, dt) {
     fx.q({ k: Q.burst, x: mid, y: 1.0, sx: 0.8, sx1: 3.6, life: 0.4, c1: S.c1, c2: 0xffffff });
     fx.q({ k: Q.burst, x: mid, y: 1.0, sx: 0.6, sx1: 3.0, life: 0.35, c1: SM.c1, c2: 0xffffff, delay: 0.05 });
     fx.q({ k: Q.lines, x: mid, y: 1.0, sx: 3, sx1: 6, life: 0.5, c1: 0xffffff, c2: 0xffffff });
-    if (G.state === 'fight') announce(t('duo'), 'win', 1300);
+    if (G.state === 'fight') announce(tr('duo'), 'win', 1300);
     sfx.boom();
     sfx.roar();
     G.flash = 1;

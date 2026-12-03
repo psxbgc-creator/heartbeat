@@ -1,8 +1,8 @@
-# Heartbeat Battle — a cute 1v1 fighting game made from code alone
+# Heartbeat Battle — cute fighting games made from code alone
 
 English · [한국어](README.ko.md)
 
-A 1v1 fighting game built with three.js. Twelve characters, twelve home stages, every effect and every sound are generated in code. There are no image, 3D model or sound files: faces, hair, skirts, animal hoodies, a baseball bat and a volleyball are all written as functions.
+A 1v1 fighting game and a four-player platform fighter built with three.js. Twelve characters, twelve home stages, every effect and every sound are generated in code. There are no image, 3D model or sound files: faces, hair, skirts, animal hoodies, a baseball bat and a volleyball are all written as functions.
 
 Play: https://heartbeat.neonprecinct.com
 
@@ -28,6 +28,35 @@ Play: https://heartbeat.neonprecinct.com
 | U / I | Special 1 / special 2 |
 | L or O | Super (when the pink meter is full) |
 
+## Heartbeat Smash — the same cast, knocked off the stage
+A second game in the same repo (`src/smash/`), in the style of platform fighters like MultiVersus and Smash Bros. Same characters, moves, sounds and effects; different rules.
+
+Play: https://heartbeat.neonprecinct.com/smash/
+
+![Heartbeat Smash](docs/img/smash.jpg)
+
+- **Knock them out of the arena.** Hits raise a damage percentage instead of draining a health bar; the higher it is, the farther the next hit sends you. Fly past the edge of the screen and you lose one of three stocks.
+- **Up to four players**: 1 vs 1, three- or four-player free-for-all, or **2 vs 2 teams** (you and a CPU partner against two CPUs). No friendly fire.
+- **A floating island** with three pass-through platforms. Double jump, a recovery move in the air, fast fall, ledge hanging, drop through platforms.
+- **Shield, grab, dodge.** Hold shield to block (the bubble shrinks and breaks into a dizzy stun), attack while shielding to grab and throw, roll, spot dodge and air dodge.
+- **Items**: heart (heals damage), bomb (pick up and throw), star (brief invincibility), glowing orb (fills the super meter).
+- **Team moves** in 2 vs 2: pull a teammate back from off stage with a heart rope, a per-character support (shield, heal, power, speed or a star) and a high five. CPU partners use them too.
+- Landscape only on phones; on slow devices it lowers the glow and then the resolution on its own.
+
+| | |
+|---|---|
+| ![Team match](docs/img/smash-team.jpg) | ![High five](docs/img/smash-highfive.jpg) |
+
+| Key | Action |
+|---|---|
+| A / D or ← / → | Move |
+| W, ↑ or Space | Jump, again in the air for a double jump |
+| S or ↓ | Drop through a platform, fast fall |
+| J / K | Light / heavy (while shielding: grab) |
+| U / I | Special 1 / special 2 (in the air: recovery) |
+| L or O | Super |
+| H or Shift | Shield (in the air: air dodge) |
+
 ## How the characters are made
 Every body is **lofted**: a path runs along each bone, and at points along that path a cross-section is given as width, front depth, back depth and roundness (a superellipse). Torso, limbs, sleeves, skirts, hair strands, ears and tails are all lofts. The lofts that make up the skin are joined into one surface through a smooth union of their distance fields and meshed with surface nets; everything else (hair, ribbons, the bat) stays a separate clean tube.
 
@@ -45,8 +74,8 @@ More detail in [docs/techniques.md](docs/techniques.md).
 ## Getting started
 ```
 npm install
-npm run build      # dist/heartbeat.html — one file (about 1.5 MB), bodies are computed in the browser
-npm run site       # site/ — bakes the bodies first (about 2 minutes), then builds the web version
+npm run build      # dist/heartbeat.html and dist/heartbeat-smash.html — one file each (about 1.5 MB), bodies are computed in the browser
+npm run site       # site/ and site/smash/ — bakes the bodies first (about 2 minutes), then builds the web versions
 ```
 `dist/heartbeat.html` opens straight from disk. It computes each character in a Web Worker the first time it is needed, which takes a few seconds per character on a phone.
 `npm run site` runs the same body code in Node ahead of time (`tools/bake.mjs` → `data/<name>.json`, 1.2–1.6 MB each) and puts it next to the page, so the web version only downloads the characters a match needs. Upload `site/` to any static host.
@@ -55,6 +84,8 @@ npm run site       # site/ — bakes the bodies first (about 2 minutes), then bu
 ```
 src/
   game.js        the game: fighters, moves and hitboxes, AI, camera, HUD, menus, opening, ladder, ending
+  smash/         Heartbeat Smash: its own game.js (platforms, % knockback, stocks, shield/grab, items, teams),
+                 stage.js (floating-island version), i18n.js and index.html; everything else is shared
   moves.js       every animation as keyframed joint angles
   look.js        what each character looks like: proportions, outfits, hair, colours, faces
   girl.js        assembles a character: body + head + hair + clothes + face, skeleton and springs
@@ -80,6 +111,8 @@ docs/            techniques and screenshots
 
 ## Test URL parameters
 `?auto=1` CPU vs CPU · `?p=rin&vs=maya` straight into a match · `?th=shrine` force a stage · `?skill=0.7` CPU strength (0–1) · `?lang=ja` language · `?unlock=1` show the hidden characters
+
+Smash only: `?n=3` number of players · `?team=1` 2 vs 2 · `?vs=maya,luna,soi` pick the CPUs · `?noitem=1` no items
 
 ## Good to know
 - `look.js` still holds design samples that are not in the game (alternative eyes, three animal hoodies, two more mascots). They show what the parameters can do; the bake only builds the twelve characters in the game.

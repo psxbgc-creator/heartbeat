@@ -7,7 +7,7 @@ const bytes = (s) => {
   return u;
 };
 export async function unbake(key) {
-  const d = await (await fetch(`d/${key}.json`)).json(),
+  const d = await (await fetch(`${globalThis.HB_DATA ?? 'd/'}${key}.json`)).json(),
     n = d.n;
   const buf = await new Response(
     new Blob([bytes(d.data)]).stream().pipeThrough(new DecompressionStream('deflate')),

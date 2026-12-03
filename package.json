@@ -3,7 +3,7 @@
   "version": "1.0.0",
   "private": true,
   "type": "module",
-  "description": "Heartbeat Battle: a cute 1v1 fighting game whose 12 characters, stages and effects are all made from code with three.js",
+  "description": "Heartbeat Battle and Heartbeat Smash: a cute 1v1 fighting game and a four-player platform fighter whose 12 characters, stages and effects are all made from code with three.js",
   "scripts": {
     "build": "node tools/build.mjs",
     "bake": "node tools/bake.mjs",
